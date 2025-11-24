@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <button onclick="signIn()">GOOGLE SIGN IN</button>
+  <button onclick="signGIT()">GITHUB SIGN IN</button>
+
+
+</body>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+  import { getAuth, GoogleAuthProvider, GithubAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDGJcgv-XW1oDDwc6qSUqbsREDAg4BdKJE",
+    authDomain: "second-class-on-firebase.firebaseapp.com",
+    projectId: "second-class-on-firebase",
+    storageBucket: "second-class-on-firebase.firebasestorage.app",
+    messagingSenderId: "689162188670",
+    appId: "1:689162188670:web:8d5f97631f0e7ce517252f"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const provider = new GoogleAuthProvider();
+  const provider2 = new GithubAuthProvider();
+
+  const signIn = () => {
+    signInWithPopup(auth, provider)
+      .then((result) => {
+        const user = result.user;
+        console.log(user);
+        if (user) {
+          setTimeout(() => {
+
+            window.location.href = "dashboard.html";
+
+          }, 1000);
+        } else {
+          window.location.href = "index.html";
+        }
+
+      })
+      .catch((error) => {
+        const errorCode = error.code;
+        console.log(errorCode);
+      })
+  }
+  const signGIT = () => {
+    signInWithPopup(auth, provider2)
+      .then((result) => {
+        const user = result.user;
+        console.log(user);
+        if (user) {
+          setTimeout(() => {
+
+            window.location.href = "dashboard.html";
+
+          }, 1000);
+        } else {
+          window.location.href = "index.html";
+        }
+      })
+      .catch((error) => {
+        const errorCode = error.code;
+        console.log(errorCode);
+      })
+  }
+  window.signIn = signIn;
+  window.signGIT = signGIT;
+
+</script>
+
+</html>

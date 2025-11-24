@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>WELCOME TO DASHBOARD</h1>
+    <div id="show"></div>
+    <button onclick="signOuta()">Sign Out</button>
+
+</body>
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyDGJcgv-XW1oDDwc6qSUqbsREDAg4BdKJE",
+        authDomain: "second-class-on-firebase.firebaseapp.com",
+        projectId: "second-class-on-firebase",
+        storageBucket: "second-class-on-firebase.firebasestorage.app",
+        messagingSenderId: "689162188670",
+        appId: "1:689162188670:web:8d5f97631f0e7ce517252f",
+        databaseURL: "https://second-class-on-firebase-default-rtdb.firebaseio.com",
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    onAuthStateChanged(auth, (user) => {
+        if (user) {
+            console.log(user);
+            show.innerHTML += ` 
+            <h2> Name: ${user.displayName}</h2>
+            <h2> Email: ${user.email}</h2>
+            <img src="${user.photoURL}" alt="photo"
+             width="100" style="border-radius: 50%;"/>
+            `;
+        } else {
+            setTimeout(() => {
+                window.location.href = "index.html";
+
+            }, 1000);
+
+        }
+    });
+    const signOuta = () => {
+        signOut(auth).then(() => {
+            console.log(" user sign-out successful.");
+            setTimeout(() => {
+                window.location.href = "index.html";
+            }, 1000);
+
+        }).catch((error) => {
+
+        });
+    }
+    window.signOuta = signOuta;
+</script>
+
+</html>
